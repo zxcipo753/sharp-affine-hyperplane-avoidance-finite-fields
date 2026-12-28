@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this release when using the paper or its verification data."
-type: dataset
+message: "Please cite this release when using the manuscript, verifier or certificates."
+type: software
 title: "Sharp affine hyperplane avoidance over finite fields"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-28"
 authors:
   - given-names: Peiwei
@@ -11,21 +11,23 @@ authors:
   - given-names: Qian
     family-names: Peng
     orcid: "https://orcid.org/0009-0009-2486-2485"
-    email: qianpeng@student.unimelb.edu.au
+    email: "qianpeng@student.unimelb.edu.au"
 contact:
   - given-names: Qian
     family-names: Peng
     orcid: "https://orcid.org/0009-0009-2486-2485"
-    email: qianpeng@student.unimelb.edu.au
+    email: "qianpeng@student.unimelb.edu.au"
 url: "https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields"
 repository-code: "https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields"
 abstract: >-
-  Manuscript, exact certificates and a self-contained verifier for the
-  minimum number of points avoiding one prescribed level for each form in
-  two bases over a finite field. Includes the all-dimensional result over
-  four, the result through dimension eleven for all prime powers at least
-  four, a sublinear field-size condition and bounds for low-rank
-  perturbations of monomial matrices over five.
+  Standalone Python verifier, exact certificates and manuscript for sharp
+  affine hyperplane avoidance over finite fields. The product minimum holds
+  in all dimensions for q = 4 and q >= 2800 and through dimension eleven
+  for every prime power q >= 4. The paper classifies the minimizers for
+  q >= 2800 and through ranks 11, 13, 14 and 16 for q = 5, 7, 8 and 9,
+  respectively. It gives strict bounds from consistent triangles and
+  reduces the rank-twelve problem over five to two cases of evaluation
+  distance six.
 keywords:
   - affine hyperplanes
   - finite fields

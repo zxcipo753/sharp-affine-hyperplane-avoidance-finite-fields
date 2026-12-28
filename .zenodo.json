@@ -1,6 +1,6 @@
 {
   "title": "Sharp affine hyperplane avoidance over finite fields",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publication_date": "2026-12-28",
   "upload_type": "dataset",
   "creators": [
@@ -13,7 +13,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>This release includes a manuscript, exact integer certificates and a standalone Python verifier for sharp affine hyperplane avoidance over finite fields. It gives the minimum over the field of order four in every dimension, over every field of order at least four through dimension eleven and under a sublinear field-size bound. Over five it determines the restricted minima through perturbation rank three and proves the product lower bound through rank four at every length.</p><p>Corresponding author Qian Peng, qianpeng@student.unimelb.edu.au.</p>",
+  "description": "<p>How few points remain when each form in two bases over a finite field forbids one value? Independent planes and a possible singleton give the minimum in all dimensions for q = 4 and q &ge; 2800, through dimension eleven for every prime power q &ge; 4, and whenever q &ge; min{n + 10, 50n<sup>2/3</sup>, 2800}.</p><p>The paper classifies the minimizers for q &ge; 2800 in every dimension and for q = 5, 7, 8, 9 through dimensions 11, 13, 14, 16, respectively. It proves strict lower bounds from consistent triangles and reduces dimension twelve over five to two unresolved cases of minimum evaluation weight six. Over five it also determines the restricted minima through perturbation rank three and proves the product bound through rank four.</p><p>The release includes the manuscript, LaTeX source, exact certificates and a standalone Python verifier.</p><p>Corresponding author Qian Peng, qianpeng@student.unimelb.edu.au.</p>",
   "keywords": [
     "affine hyperplanes",
     "finite fields",

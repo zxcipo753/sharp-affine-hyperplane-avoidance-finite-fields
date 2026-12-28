@@ -8,9 +8,10 @@
 \usepackage{xurl}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
 \hypersetup{pdftitle={Sharp affine hyperplane avoidance over finite fields},
  pdfauthor={Peiwei Wu and Qian Peng},
- pdfsubject={Extremal counts for two bases, version 1.0.0},
+ pdfsubject={Sharp counts and equality cases for two affine bases},
  pdfkeywords={affine hyperplanes, finite fields, nowhere-zero vectors, linear codes}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -59,23 +60,24 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \title{\vspace{-3.3em}\LARGE\bfseries Sharp affine hyperplane avoidance\\[2pt] over finite fields}
 \author{Peiwei Wu \quad and \quad Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}}}
-\date{December 28, 2026}
+\date{December 27, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.3em}
 \begin{abstract}
-How few points remain in $\F_q^n$ when each form in two bases forbids one value?
-Independent pairs and a possible singleton leave
-\mbox{$((q-1)(q-3))^{\lfloor n/2\rfloor}(q-2)^{n\bmod 2}$} points.
-We prove optimality over the field of order four in every dimension, over
-every field of order $q\ge4$ through dimension eleven, and whenever
-$q\ge50n^{2/3}$. The finite proof combines hyperplane cuts with exact
-certificates for the weight distributions of two dual codes. In the limiting
-case over five, we retain the common affine phase in each coset of a subcode.
-For large fields we control signed inclusion--exclusion after projection.
-Over five the same lower bound holds in every dimension within rank four
-of an invertible monomial matrix. We determine the restricted minima
-through rank three.
+How few points of $\F_q^n$ survive when each form in two bases forbids
+one value? We prove that the minimum is
+$((q-1)(q-3))^{\lfloor n/2\rfloor}(q-2)^{n\bmod 2}$ in every dimension
+for $q=4$ and for $q\ge2800$. The same formula holds for every $q\ge4$
+through dimension eleven and whenever $q\ge\min\{n+10,50n^{2/3}\}$.
+For $q=5,7,8,9$ we classify the minimizers through dimensions
+$11,13,14,16$, respectively, and for $q\ge2800$ in all dimensions.
+The dimension-free bound follows from a signed expansion after projection
+and an entropy estimate. For small fields we combine cuts, consistent
+triangles and exact certificates for dual weight distributions.
+In dimension twelve over five only two cases of evaluation distance six
+remain. Over five we also prove the product lower bound within rank four
+of a monomial matrix and determine the restricted minima through rank three.
 \end{abstract}
 
 \section{The minimum for two bases}\label{intro}
@@ -96,15 +98,34 @@ directions between the two bases allowed. Write
 We suppress $q$ when fixed and put $M_0=T_0=1$.
 
 \begin{mainthm}[Sharp affine count]\label{count}
-We have $M_n(q)=T_n(q)$ if $q=4$, if $n\le11$, or if
+For prime powers $q\ge4$ we have $M_n(q)=T_n(q)$ if $q=4$, if $n\le11$,
+or if
 \begin{equation}\label{threshold}
- q\ge\min\{\lfloor3n/2\rfloor,\ n+10,\ \max(n,89),\ 50n^{2/3}\}.
+                 q\ge\min\{n+10,\ 50n^{2/3},\ 2800\}.
 \end{equation}
-Thus $M_n(4)=3^{\lfloor n/2\rfloor}2^{n\bmod2}$ for all $n$. At $n=11$ we have $M_n(5)=3\cdot8^5=98\,304$.
+The conclusion also holds for $q\ge\min\{\lfloor3n/2\rfloor,\max(n,89)\}$
+and throughout the following ranges.
+\begin{tabblock}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$q$ & largest rank covered $n_q$ & $M_{n_q}(q)$\\
+\midrule
+5 &11& $3\cdot8^5=98\,304$\\
+7 &13& $5\cdot24^6=955\,514\,880$\\
+8 &14& $35^7=64\,339\,296\,875$\\
+9 &16& $48^8=28\,179\,280\,429\,056$\\
+\bottomrule
+\end{tabular}
+\end{tabblock}
+For each of these four fields through rank $n_q$, and for every
+$q\ge2800$ in all ranks, the minimizers are exactly the arrangements
+of Proposition~\ref{equality}.
 \end{mainthm}
 
-The polynomial threshold implies that $q\ge c n/\log n$ suffices eventually
-for every $c>0$. For $c=1$ and $c=1/2$, the respective sufficient cutoffs are
+Thus $M_n(4)=3^{\lfloor n/2\rfloor}2^{n\bmod2}$ for all $n$.
+The constant $2800$ is sufficient independently of $n$. The separate
+polynomial estimate also gives explicit logarithmic cutoffs.
+In particular $q\ge c n/\log n$ suffices eventually for every $c>0$. For $c=1$ and $c=1/2$, the respective sufficient cutoffs are
 $\log n\ge21$ and $\log n\ge24$. Logarithms are natural.
 
 \head{Extremal blocks}
@@ -155,6 +176,17 @@ the exact restricted minimum at this length open. The normalization in
 the last assertion can be made relative to any chosen monomial by a
 monomial change of input.
 
+\head{Two further results for small fields}
+Call a pair of bases \emph{strict} if each proper nonempty sublist has
+size less than twice its rank. A consistent triangle is a minimally
+dependent triple whose forbidden equations have a common solution.
+\Th{triangleexcess} gives thresholds for the number of consistent triangles
+that force a strict pair to leave \emph{more} than $T_n$ points.
+For example, over five, $n-6$ such triangles suffice from rank twelve
+onwards. \Th{twelve} reduces the possible exceptions to strict excess
+in rank twelve over five to two classes. Both have minimum nonzero
+evaluation weight six. This distance is distinct from $\rho(A)$.
+
 \subsection{Context and organization}
 The homogeneous existence question is the Alon--Jaeger--Tarsi problem
 \cite{AT,NP}. Baker, Bonin, Lazebnik and Shustin \cite{BBLS} studied the
@@ -165,17 +197,23 @@ bounds are independent of those results. Two classical ideas recur below,
 partition into independent sets \cite{Edmonds} and character transforms of
 weight distributions \cite{Mac}. We give the arguments we need.
 
-Sections~\ref{grid} and~\ref{lists} establish the grid bound and the common
-rank induction. \sects{characters}{phases} prove the finite part of
-\Th{count} for $q<17$. The key step at $(n,q)=(11,5)$ matches two counts of
-each weight before estimating the loss caused by the shift.
-\sects{linear}{sublinear} give a self-contained proof of the field-size
-bounds and cover the remaining fields in the finite theorem.
-\sects{sections}{many} prove \Th{rank} by counting prescribed sums in low
-dimension. \sect{verification} specifies the finite calculations and how to
-reproduce them. The accompanying program checks the numerical certificates.
-The passage from a geometric configuration to those certificates is part of
-the proof below.
+Sections~\ref{grid} and~\ref{lists} give the grid bound, rank reductions
+and the equality criterion. \sects{characters}{phases} establish the
+count through rank eleven for $q<17$. In the last case over five
+we identify the weight counts of two systems before estimating the
+loss from the affine shift. \sect{kernel} proves \Th{triangleexcess} by grouping
+consistent triangles. \sect{strict} uses this information to prove
+strictness and extend the finite ranges. \sect{twelvesec} treats rank
+twelve over five.
+
+The field bounds have two proofs with different ranges of applicability.
+\sects{linear}{sublinear} order circuit deletions and give the
+dimension-dependent estimates, completing the count through rank eleven.
+\sects{rooted}{entropy} control the change in conditional probabilities
+one forbidden equation at a time. This gives a bound uniform in dimension
+and completes \Th{count}. \sects{sections}{many} prove \Th{rank} by
+counting prescribed sums. \sect{verification} describes the exact
+calculations and the checks implemented in the accompanying program.
 
 \Needspace{10\baselineskip}
 \section{A grid bound in characteristic two}\label{grid}
@@ -353,6 +391,106 @@ components, or seven and at least four, the sum of the within-component
 binomial coefficients is at most $\binom42$. Thus there are at most six
 intersecting pairs for seven or eight triangles, and at most fifteen
 for six or fewer.
+
+\subsection{Equality in a tight decomposition}\label{classification}
+For the rest of this section assume $q\ge5$. We call a triangle
+\emph{consistent} when its three forbidden equations have a common
+solution. We shall need the following criterion in both the finite and
+the dimension-free arguments.
+
+\begin{prop}[Equality cases]\label{equality}
+Suppose that in every rank $4\le r\le n$ each strict full list has
+$N>T_r$. Then $M_n=T_n$. Up to invertible affine changes of variables,
+rescaling equations together with their levels, and relabelling subject
+to the two-basis condition, the minimizers are as follows.
+\begin{enumerate}
+\item In even dimension take independent planes, each with four distinct
+concurrent forbidden lines.
+\item In odd dimension take such planes and one further block. It may be
+an independent singleton with two distinct forbidden levels, or the
+independent triple with zero levels on
+\[
+                    x,\ y,\ z,\ x-y,\ x-z,\ y-z .
+\]
+A singleton may also be attached to one plane. Its forbidden equations
+are then $t=0$ and $t=F$, where $F=0$ is one of that plane's four lines
+in centred coordinates.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Rank one is immediate. A strict plane has four distinct directions.
+Adding the four forbidden lines saves at least three points of overlap.
+A nonconcurrent triple already saves three, and the fourth line saves
+at least one more. Equality at $q^2-4q+3=B$ thus requires concurrency.
+
+In strict rank three each plane of forms has at most three labels, so
+each label belongs to at most two triangles. Write $t\le4$ for their
+number and $c$ for the consistent number. If $m_P$ forbidden planes
+pass through $P$, inclusion--exclusion gives
+\[
+ N=q^3-6q^2+(15-c)q-(20-t)+
+       \sum_{P:\,m_P\ge4}\binom{m_P-1}{3}.
+\]
+Every feasible set of at least four equations determines a point, giving
+the last sum by the alternating binomial identity. Each consistent
+triangle extends to three feasible quadruples, all distinct since a
+four-set cannot contain two triangles. Each summand is at least
+$\frac23\binom{m_P}{4}$. Hence for $c\le3$,
+\[
+             N-T_3\ge(4-c)q-14+t+2c .
+\]
+This is positive except possibly when $q=5$ and $t=c=3$. There a tie
+would require a correction of six. Six concurrent planes give ten,
+and otherwise each quadruple contributes at least $4/5$, again excluding
+a tie.
+
+For $c=4$ every label occurs twice and any two triangles meet in one
+label. Index labels by these pairs. Any three triangle relations are
+independent, using their distinct intersections with the fourth.
+They span the relation space, so all six planes have a common point.
+Take labels $12,13,23$ as axes, independent since otherwise there
+would be a fifth triangle. The other three labels lie off the axes
+in the three coordinate planes. Rescale to turn two into differences
+with a common axis. Their dependence with the third forces the remaining
+difference. This is the stated triple, with $B(q-2)$ survivors.
+
+Successive tight splits give an ordered sequence of strict blocks in
+successive quotients. The hypothesis and \eqref{parity} force at most
+one odd block and equality on every surviving prefix, since all later
+fibres have positive lower bounds. Such prefixes affinely span their
+spaces. In a plane at least two surviving rays remain, with all their
+nonzero multiples. In the triple each variable can vary with the others
+fixed, and a singleton has at least two choices. Thus an affine identity
+on a prefix has zero coefficients on the last block, and induction proves
+the assertion.
+
+The concurrency conditions on a plane or triple are affine in the earlier
+coordinates, so they hold identically. Solve for its centre on a basis
+and subtract the centre as an affine function of the prefix. This
+separates the block. For a singleton subtract its first forbidden value.
+The difference $F$ must never vanish on the earlier plane successes.
+Each nonzero linear functional on one such plane attains at least $q-1$
+values there, and two such images sum to the field. Thus $F$ is constant
+nonzero or involves just one plane. In the latter case its zero line
+must be one of the four forbidden lines, since four other lines cover
+at most four of its points. Conversely the constructions in
+\sect{intro} realize the plane and triple counts. For the attachment,
+adjoin one new equation to each basis. Every surviving prefix leaves
+exactly $q-2$ choices.
+\end{proof}
+
+The hypothesis $q\ge5$ matters for the spanning argument. For example,
+write $\F_4=\{0,1,\alpha,1+\alpha\}$ with $\alpha^2=\alpha+1$.
+Against $x,y,u,v$ take the zero levels of
+\[
+ x+y,\quad x+\alpha y,\quad u+v,\quad
+                 u+\alpha v+x+(1+\alpha)y .
+\]
+The first plane's successes force $x+(1+\alpha)y=0$, giving nine
+successes in all. The last form couples the two planes. In fact the
+first four plane labels form the only four-label rank-two set, so this
+is not a direct sum of two planes.
 
 \section{Counting with dual weight distributions}\label{characters}
 Let $C\subseteq\F_q^m$ consist of the linear relations on the labels.
@@ -1153,8 +1291,630 @@ counts disagree. The points need not come from codes.
 This completes Proposition~\ref{listclaim}. In fact every strict pair in
 rank eleven over five with $d\ge6$ gives at least $99\,648$ successes.
 The minimum $98\,304$ is attained by five independent pairs and a shifted
-singleton. Together with Proposition~\ref{four} this proves the finite
-assertion of \Th{count} for all fields of order less than seventeen.
+singleton. Together with Proposition~\ref{four} this proves the count
+through rank eleven in \Th{count} for all fields of order less than seventeen.
+
+\section{Strict excess from consistent triangles}\label{kernel}
+The character estimate becomes more precise when many triangle relations
+are known to vanish on the levels. We first solve those relations within
+each component. The dimension of the remaining kernel is the rank minus
+the number of selected triangles.
+
+\begin{mainthm}[Consistent triangles]\label{triangleexcess}
+Let a strict full list of rank $n\ge4$ have $c$ consistent triangles.
+For each pair $(D,n_0)$ in the row for $q$,
+\[
+                n\ge n_0,\quad c\ge n-D\quad\Longrightarrow\quad N>T_n .
+\]
+There is no upper restriction on $n$.
+\begin{tabblock}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$q$ & $(D,n_0)$\\
+\midrule
+5 & $(4,4),\ (5,5),\ (6,12)$\\
+7 & $(4,4),\ (5,5),\ (6,6),\ (7,8),\ (8,18),\ (9,34),\ (10,74)$\\
+8 & $(4,4),\ (5,5),\ (6,6),\ (7,7),\ (8,10),\ (9,22),\ (10,36),\ (11,64)$\\
+9 & $(4,4),\ (5,5),\ (6,6),\ (7,7),\ (8,8),\ (9,14),\ (10,26)$\\
+\bottomrule
+\end{tabular}
+\end{tabblock}
+\end{mainthm}
+
+\subsection{The remaining equations}
+Here $D$ denotes the allowed triangle deficit.
+Select $\min(c,n-3)=n-e$ consistent triangles. Thus $e\ge3$, and
+when $e>3$ all consistent triangles have been selected. Join them by
+common labels and treat unused labels as singleton components.
+A connected family of $j$ selected triangles uses at most $2j+1<2n$
+labels. By \sect{triangles} it uses exactly $2j+1$ and has rank $j+1$.
+There are $2e$ components. The map adding their spans from the external
+direct sum onto the space of forms has kernel $K_*$ of dimension $e$.
+For any proper nonempty set $J$ of components,
+\begin{equation}\label{blockcap}
+             2\dim (K_*)_J\le |J|-1 ,
+\end{equation}
+where the subscript denotes vectors supported on $J$. Indeed the
+deficiency of those original labels is $|J|-2\dim(K_*)_J$.
+
+Centre each component at a common solution of its forbidden equations.
+Such a solution exists because the selected consistent relations span
+its internal relation space. The centred successes have $a(a-1)^j$
+choices. Start with one nonzero value. At each attachment choose a fresh
+variable avoiding zero and a nonzero multiple of the attaching value,
+then determine the other label. The later choices always have constant
+multiplicity. Under the uniform law a nonzero linear functional vanishes
+with probability $P_0\le1/(a-1)$ by its last participating variable.
+Scaling invariance gives its mean under a nontrivial additive character,
+\[
+              m=(qP_0-1)/a,\qquad -1/a\le m\le1/(a(a-1)).
+\]
+If the functional is not proportional to a label, its last variable is an
+attachment variable. The value prescribed for it by vanishing agrees
+with either excluded value with probability at most $1/(a-1)$ each,
+since each difference is a nonzero linear functional of earlier variables.
+Consequently
+\begin{equation}\label{offlabel}
+             P_0\ge\frac{a-3}{(a-1)^2},\qquad
+             m\ge-\frac4{a(a-1)^2}.
+\end{equation}
+
+Draw centred successes independently and restore the centres. They define
+one assignment exactly when the resulting linear functional annihilates
+$K_*$. Character orthogonality as in \lem{fourier} gives
+\begin{equation}\label{kernelcount}
+             N=(a^2/q)^e (a-1)^{n-e}(1+\Sigma).
+\end{equation}
+A projective line of $K_*$ of block weight $w$ contributes to $\Sigma$
+the product of its active means times $a$ if its centre phase vanishes,
+and times $-1$ otherwise. By \eqref{blockcap}, $w\ge3$. The loss is at
+most $b_w=a^{1-w}$ for odd $w$ and $b_w=a^{1-w}/(a-1)$ for even $w$,
+since a negative product in even weight needs a positive factor.
+For $e\ge4$ improve the weight-three loss to
+\begin{equation}\label{threeprice}
+                 b_3=a^{-2}\max\{4/(a-1)^2,1/a\}.
+\end{equation}
+Indeed, three projections proportional to labels and zero centre phase
+would give a consistent triangle across three distinct components.
+This contradicts the selection of all consistent triangles. A negative
+product with two positive factors already saves two factors of $1/(a-1)$.
+In the other cases use \eqref{offlabel} or the multiplier $-1$.
+
+For $e=3$, two distinct weight-three lines cannot share two positions
+by \eqref{blockcap}. Each of the six positions belongs to at most two
+triples, giving at most four triples. There are at most $6(q+1)$ zero
+positions counted with multiplicity, by applying \eqref{blockcap} to
+each five-set. Since $b_4\le2b_5-b_6$ and $b_3>3b_5-2b_6$, charge $b_6$
+per line, $b_5-b_6$ per zero and $b_3-3b_5+2b_6$ extra per triple. This
+gives
+\[
+           1+\Sigma\ge1-4b_3-6a b_5-(a^2-3a-1)b_6 .
+\]
+Substitution in \eqref{kernelcount} proves strictness at $n=4$ for
+all four fields, hence for every larger $n$, since $T_n/(a-1)^n$
+is nonincreasing.
+
+\subsection{Scalar observations and zero moments}
+Let $e\ge4$ and $m=2e$. At each position take the subspace
+$V_i\le K_*^*$ of scalar observations of that block. Their total rank is
+$e$ and their rank on any proper nonempty $J$ exceeds $|J|/2$ by
+\eqref{blockcap} on the complement. Take a generic representative of
+each $V_i$ over a rational function field, with independent indeterminates
+as coefficients in fixed bases. These scalar columns form a strict list
+of rank $e$.
+
+To verify this, first recall that a family of spaces has independent
+representatives if each subfamily spans at least its size. Induct by
+solving a proper nonempty subfamily with equality and projecting by
+its sum. If no such subfamily exists, take any nonzero representative
+in one space and project by it. The dimension tests persist. For fixed
+$J$ adjoin a common auxiliary space of dimension
+$\max_{I\subseteq J}(|I|-\dim\sum_{i\in I}V_i)$ to all its members.
+After dropping the auxiliary coordinates the representatives have rank
+at least
+\[
+          \min_{I\subseteq J}\left(|J|-|I|+\dim\sum_{i\in I}V_i\right).
+\]
+A minor witnessing this bound is a nonzero polynomial, so the generic
+choice works simultaneously. This proves strictness. The dual columns,
+obtained from a matrix whose rows span the scalar relation space, are
+also strict by the complementary rank formula
+$r^*(J)=|J|-e+r(J^c)$, obtained by taking the kernel of restriction to $J$.
+
+Each original weight-three line gives a distinct projective scalar word
+of weight three. Nonzero projections remain nonzero by genericity and
+the scalar evaluation is injective after extension. The word is a
+triangle relation of the dual columns. Thus there are at most $e$ such
+lines by \sect{triangles}, whose rank argument works over any field.
+If $x_w$ counts original kernel lines of block weight $w$, put
+$Z_i=(q^i-1)/a$. Counting sets of $j$ zero positions gives
+\begin{equation}\label{moments}
+       \sum_w\binom{m-w}{j}x_w\le\sum_{|J|=j}Z_{e-r(J)} .
+\end{equation}
+Here $r$ is scalar rank, bounded above by the actual observation rank.
+The lines on the left are counted over the original field.
+
+\head{Bounding the rank distribution}
+Start with mass one at rank zero. From size $j-1$ and rank $l$ let
+$b=2l-1$ for $0<l<e$, $b=0$ at zero and $b=m$ at $e$.
+Multiply the mass by $(b-j+1)/j$ to stay at rank $l$ and by $(m-b)/j$
+to rise one. These rational counts give a lower bound in stochastic
+order for the rank. In a uniform random ordering at most $b-j+1$
+unused columns lie in the current span. Couple the steps when ranks
+agree, observing that ranks a step apart cannot reverse order. The
+division by $j$ converts probabilities back to subset counts.
+At size three put $e$ triples at rank two and the rest at rank three
+by \sect{triangles}.
+
+For $e\ge5$ sharpen the counts at sizes four and five. A rank-three flat
+contains at most five columns. Two distinct five-point flats cannot
+share a pair outside all triangles. Their intersection would be dense
+by submodularity since their union is proper, and has rank at most two.
+A five-point flat with $v\le2$ triangles has $10-v$ independent triples
+and $10-3v$ pairs outside triangles. A triangle on any of its pairs lies
+in that flat. Thus the independent triples number at most twice those
+pairs. With $t$ triangles in total, at most $2(\binom m2-3t)$ independent
+triples are in five-point flats.
+
+Count dependent four-sets by deleting one label. A triangle extends in
+$m-3$ ways, an independent triple in at most one way plus one extra if
+in a five-point flat. As $t\le e$ and $m\ge10$, the rank-three count at
+size four is at most
+\[
+         \left\lfloor\frac{\binom m3+2\binom m2+(m-10)e}{4}\right\rfloor .
+\]
+Use this count and put the rest at rank four. At size five at most
+$\lfloor\binom m2/4\rfloor$ sets have rank three by the same pair
+argument. Move any excess up one rank, preserving the bound at every
+cumulative threshold.
+
+\head{Exact comparison}
+Let $M_j$ denote the sum of $Z_{e-l}$ against the resulting counts
+at size $j$. Apply the same calculation to the dual list. The
+complementary rank formula allows us to replace the bound $M_j$ by
+\[
+       \min\left\{M_j,\
+       \frac{q^{e-j}(aM_{m-j}+\binom mj)-\binom mj}{a}\right\},
+\]
+using the original bounds on the right. For each pair $(D,n_0)$ in
+\Th{triangleexcess} set $e=D$. The routine \code{triangle\_bounds} verifies
+nonnegative multipliers on \eqref{moments} with these right sides
+and on $x_3\le e$, allowing either sign on the exact mass at $j=0$.
+Their linear combination dominates every $b_w$, including
+\eqref{threeprice}. For instance, at $(q,e)=(5,6)$ it gives
+\[
+                       -\Sigma\le\frac{114553045}{176160768}.
+\]
+In each case \eqref{kernelcount} then exceeds $T_{n_0}$ at $n_0$.
+Monotonicity in $n$ and the preceding entries for the smaller values
+of $e$ prove \Th{triangleexcess}.
+
+\section{Strictness and the four small-field classifications}\label{strict}
+For $q=5,7,8,9$ let $n_q=11,13,14,16$, respectively. We prove
+\begin{equation}\label{strictgoal}
+   N>T_n\quad\text{for every strict full list of rank }4\le n\le n_q .
+\end{equation}
+We track equality in the cut and transform formulas at each step.
+The same induction treats all four fields, including the field of order
+five. The smaller-rank bounds below supply the extra factor needed
+when the ordinary cut inequality can be sharp.
+
+\subsection{Auxiliary bounds for sparse lists}\label{sparseplus}
+Induct in rank. At ranks $r<n_q$ prove \eqref{listbound} for admissible
+lists, strictly for sparse lists of nullity $h\ge2$. For sparse lists
+of even nullity $2\le h\le n_q-3$ also prove
+\begin{equation}\label{evenplus}
+            N\ge a^D(a-1)^2T_{h-2},\qquad
+            \text{strictly if }h\ge4 .
+\end{equation}
+Here $D=r-h$ again. For use in rank twelve over five we include the
+auxiliary statements at rank eleven over five. All full lists in ranks
+one to three are covered by the proof of Proposition~\ref{equality}.
+A proper tight split gives \eqref{listbound} from smaller ranks.
+At those ranks we shall use the following consequence. If equality
+holds in \eqref{listbound} with $D>0$ and even $h$, the list has a
+coloop. Indeed split off tight sets until the remainder is sparse.
+Parity in \eqref{parity} forces every removed rank and the remaining
+nullity to be even. Sparse strictness makes this final nullity zero.
+The last $D$ independent labels modulo the earlier spans are coloops.
+
+\head{Small nullities}
+At $h=0$ there are $a^r$ successes. At $h=1$ in a sparse list the unique
+relation has length at least three. Formula~\eqref{identity} gives
+\eqref{listbound}, with equality only for a consistent triangle and
+free coordinates. At $h=2$ two triangles exhaust the relations. Their
+components and the isolated labels have additive ranks. Growing pairs
+as in \sect{kernel} gives \eqref{evenplus}, with equality only when
+both triangles are consistent. Indeed at the first inconsistent
+attachment there is one extra choice if the attaching value takes a
+certain nonzero shifted value, attained by scaling the earlier centred
+successes. If there is at most one triangle, \eqref{loss} gives at least
+\[
+      \frac{a^{r+2}-a^r-qa^{r-2}}{q^2}
+             >a^{r-2}(a-1)^2 ,
+\]
+since $a^4-a^2-q>q^2(a-1)^2$. In particular \eqref{listbound} is
+strict at $h=2$. In the equality cases just described the successes
+affinely span, by varying the last variable and inducting backwards.
+
+\head{Contraction}
+In a sparse parent of nullity $h\ge3$, take a maximal nonspanning dense
+set $J$ of rank $k$. Singletons qualify to start the construction.
+By \lem{contract} the quotient is sparse or strict full.
+Multiply the bounds at nullities $k-1$ and $h-k+1$ to obtain
+\eqref{listbound}. A tie requires $k-1\le1$ by inside strictness.
+The quotient of nullity at least two must then be full strict and
+extremal. By the induction and Proposition~\ref{equality} it is a
+centred plane or triple on every successful prefix. Those prefixes span
+affinely by the small-nullity argument. The centring equations therefore
+hold identically. Equivalently, each relation on the projected outside
+labels already vanishes on the original outside forms, by comparing
+coefficients of the prefix variables. The outside labels form a tight
+set, contradicting sparsity.
+
+For \eqref{evenplus} at even $h\ge4$, if possible start with a
+nonspanning dense set of rank at least two and extend it to $J$.
+For two odd nullities the parity gain supplies exactly the extra
+factor. At least one nullity is at least three, so a tie requires
+inside nullity one and a full extremal quotient, excluded as above.
+For two even nullities use \eqref{evenplus} inside. A tie requires
+$k-1=2$, leaving nullity at least two and again forcing the excluded
+centred quotient. If no such $J$ exists and $D\ge2$, contract a
+singleton. The quotient is sparse of the same nullity, so apply
+\eqref{evenplus} in smaller rank.
+
+\head{Strict payment for a good edge}
+We record a fact valid also for a three-cut. For a good edge in the
+sense of \sect{short}, its equality projects the inside off the
+difference of the two endpoint forms. The resulting admissible list
+has rank $r-2$, nullity $h+2-d$ and deficiency $D+d-4$. It has no
+coloop. Otherwise a functional killing the difference and all but
+one inside label extends by a choice of the outside coordinate killing
+both endpoints. Its weight is at most $1+d-2<d$. Consequently if
+the projected deficiency is positive and its nullity even, the payment
+is strictly greater than $a^{D+d-4}T_{h+2-d}$ by the coloop criterion.
+
+\head{The last sparse case}
+Here $D=1$, $r=h+1$, $h\ge4$ is even and there is no nonspanning dense
+set of rank at least two. In particular there are no triangles. Distance
+one would leave a tight set after removing a coloop. At distance two
+multiply the inside bound at nullity $h-1$ by $q-2$ and use sparse
+strictness. At distance three or four every outside edge is good.
+A bad edge would give a proper dense set containing two outside labels
+and a nonempty inside set. Such a dense set cannot span since $D=1$.
+Taking two or three edges of a forest gives, respectively,
+\[
+   (q-3)a^2T_{h-2}+2T_{h-1},\qquad
+   (q-4)a^3T_{h-3}+3aT_{h-2}.
+\]
+The first exceeds \eqref{evenplus}. The second is at least its right
+side, and every edge payment is strict at even nullity $h-2$.
+At $d\ge5$ use \code{s} with $(r,h)=(h+1,h)$, distance bound five
+and zero triangles for each even $4\le h\le n_q-3$. The exception
+$(q,h)=(5,4)$ is impossible by the seven-point argument of \sect{move}.
+The exact comparisons are included in \code{strict\_certificates}.
+
+\subsection{Strictness at the short cuts}
+In a strict full list $d\ge3$. At $d=3$ sparse strictness on the inside
+at nullity $n-2$ gives $N>(q-3)aT_{n-2}=T_n$. At $d=4$ three good
+forest edges suffice strictly by \eqref{fourpay}. Two good edges give
+\[
+             N\ge(q-4)a^2T_{n-3}+2T_{n-2}.
+\]
+For even $n$ this suffices, strictly for $n\ge6$ by sparse strictness.
+At $n=4$ an inside coloop gives a good spanning tree by \sect{fourcut}.
+Without one the inside of rank three and nullity one cannot tie by
+\sect{sparseplus}. For odd $n$ replace $T_{n-3}$ by $(a-1)^2T_{n-5}$
+using \eqref{evenplus}. This suffices, strictly for $n\ge7$. At $n=5$
+an inside tie would give two consistent triangles, covered by the
+$e=3$ argument of \sect{kernel}.
+
+At $d=5$ and $n\ge7$ the forest proof and trace search of \sect{fivecut}
+apply through $n=16$ since the excluded five-cycle requires rank at
+least seventeen. For $q\ge7$ the six events give
+\[
+               (q-5)a^3T_{n-4}+6T_{n-2}\ge T_n ,
+\]
+strictly in the count by inside strictness. Over five choose the cut by
+\sect{move}. Its quotient alternative is strict by \sect{quotients}.
+Otherwise \eqref{strongcut} has slack for even $n$. For odd $n$ each
+of the three unconditional payments is strict by the coloop criterion
+at deficiency one and even nullity $n-3$. This accounts for every
+five-cut in the indicated ranks.
+
+\subsection{Keeping all ratios of the same pair}\label{allratios}
+For the larger distances we strengthen the systems of \sect{rowpairs}.
+In \code{explicit\_pair} use both codes in projective units, imposing
+the split transforms as equations with the evaluation margins even if
+a layer vanishes. Use \eqref{types} and \eqref{both} with $\sigma=1$
+and minimum weights $g=3,6$ for $C,E$ respectively. The columns of a
+generator of $C$ are strict by the complementary rank formula in
+\sect{kernel}. Hence the support restrictions apply in both codes.
+For either code let $g'$ be the other minimum bound, and write $S'$ for
+the other split counts. We impose the following constraints.
+\begin{itemize}
+\item Summing common incidences at a row of weight $k$ gives
+$\sum z(i+j-l)e_k\ge(g'-2)kS_{1k}$, since every column has weight
+at least $g'-1$. For $k<n$, a $k$-row contains at most $k-2$ partners
+and is disjoint from at most $n-k-1$, by strictness on its support
+and complement. The two totals are
+$\sum z(1+\ind_{i=j})\ind_{j=l=k}$ and $\sum ze_k\ind_{i+j=l}$.
+\item Counting row pairs at a column, according as both use it or
+both miss it, gives
+\[
+      \sum z(i+j-l)=\sum_j\binom j2 S'_{1j},\qquad
+      \sum z(n-l)=\sum_j\binom{n-j}2 S'_{1j}.
+\]
+\item If $m_k$ rows in one orientation have weight at most $k$, then
+$\binom{m_k}{2}\ge b m_k-\binom{b+1}{2}$ for integer $b$.
+Add both orientations, using $\sum z\ind_{j\le k}$ on the left and
+the singleton margins on the right. Take $g-1\le k\le n-2$ and
+$1\le b<n-1$.
+\end{itemize}
+For $C$ let $t$ count triangles and suppose each triangle component has
+at most $f+1$ triangles. Impose
+\begin{equation}\label{meetbound}
+  2\sum z\left(\ind_{i=j=2,\,l=3}
+       +(\ind_{i=2}+\ind_{j=2})\#\{s:W_s=1\}\right)\le ft .
+\end{equation}
+Every triangle has a singleton side. Two meeting triangles with the
+same singleton side give a pair of weight-two rows with one common
+column in that orientation. For opposite singleton sides, orient with
+the shared label on the input side. One triangle uses it as its
+singleton, the other among its two inputs, giving a weight-one output
+ratio. The opposite orientation cannot count this meeting since the
+shared label would be an output. Conversely each record forces the
+stated triangles. The sum without the factor two thus counts at most
+$ft/2$ meetings. Finally introduce a consistent count $c\le t$, subject
+to the cap specified below. By \eqref{identity} each inconsistent
+triangle reduces the loss by exactly $qa^{2n-3}$. Subtract
+$qa^{2n-3}(t-c)$ from the loss in \eqref{loss}.
+
+\head{Certificates with upper bounds}
+The systems may now use boxes $0\le x_i\le B_i$. To avoid a conflict
+with the consistent count, write $\gamma$ for the cost row in
+\sect{dual}. With its notation the bound becomes
+\begin{equation}\label{boxcert}
+  N\ge\frac{sU-y^\top u-\sum_i B_i\max(0,s\gamma_i-(y^\top R)_i)}
+                 {sQ}.
+\end{equation}
+This follows by bounding each positive residual separately. Without
+boxes all residuals must be nonpositive. Use twice the smaller of the
+two single-side margins for unordered splits, the input margin for
+unequal sides, $n(n-1)$ for a row-pair count over both orientations,
+the stated cap for the consistent count and the total mass for a
+quotient-line count. The verifier checks every sign, including the
+designation of equality rows.
+
+\subsection{Completing the induction}\label{strictcases}
+For $4\le n\le6$ at $d\ge5$ use \code{s} with cap $n$ on triangles,
+except at $(q,n)=(5,4)$ where the seven-point obstruction applies.
+At $d\ge6$, any $n-4$ triangles must span by \eqref{nullity}.
+Thus each component has at most $n-5$ triangles, since a connected
+selection of $n-4$ has rank at most $n-3$. At rank seven even three
+cannot span. At rank eight any four must be disjoint, giving at most
+five. The table specifies the split systems and the two-code systems
+\code{f} of \sect{allratios}. The consistency caps apply in order to
+the latter ranks. If a cap is exceeded use \Th{triangleexcess}.
+\begin{tabblock}
+\begin{tabular}{@{}clllr@{}}
+\toprule
+$q$ & \code{s} ranks (caps) & \code{f} ranks & caps on $c$ & last \code{f} floor\\
+\midrule
+5& $7,8$ $(3,5)$ & $9$ & $3$ & $16\,009$\\
+7& $7,8$ $(n)$ & $9$--$13$ & $1,2,3,4,5$ & $964\,664\,884$\\
+8& $7$--$9$ $(n)$ & $10$--$14$ & $1,3,3,4,5$ & $65\,348\,305\,791$\\
+9& $7$--$10$ $(n)$ & $11$--$16$ & $3,3,4,4,5,6$ & $28\,493\,138\,929\,065$\\
+\bottomrule
+\end{tabular}
+\end{tabblock}
+Each floor applies only under its branch hypotheses. In
+\eqref{meetbound} take $f=n-6$ with two exceptions. At $(q,n)=(7,13)$
+five connected triangles give a nonspanning dense set of rank six.
+Extend it maximally and use the quotient of rank $u\le7$ below.
+Otherwise take $f=3$. At $(9,16)$ seven connected triangles give a
+nonspanning dense set of rank eight. Extend it maximally and use
+$u\le8$. Otherwise take $f=5$.
+
+\head{Quotient comparisons}
+By \sect{quotients} these quotients have $u\ge4$ and length $2u+1$.
+In the table each pair denotes a triangle cap and a required number
+of disjoint marks for \code{m}. Use the smallest sufficient cap whose
+marks are available.
+\begin{tabblock}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$(q,n)$ & $u$ & (cap, marks)\\
+\midrule
+$(7,13),(9,16)$ & $4$--$6$ & $(u+1,0)$\\
+$(7,13)$ & $7$ & $(6,0)$\\
+$(9,16)$ & $7$ & $(5,0),(6,3)$\\
+$(9,16)$ & $8$ & $(0,0),(3,1),(7,2)$ or a meeting pair at cap four\\
+\bottomrule
+\end{tabular}
+\end{tabblock}
+At $u=8$ four triangles supply a disjoint pair or a meeting pair and
+five or more supply three disjoint ones. For the meeting pair use
+\eqref{profiles} with the subcode $(u'+v',u',u',v',v')$ and
+representatives $(s,0,t,0,z)$ as in \sect{phases}. Only addition of
+two ternary digits is needed over nine. Each quotient bound from
+\eqref{boxcert}, multiplied by $aT_{n-u-1}$, exceeds $T_n$.
+
+\head{The last two ranks over five}
+At rank ten extend a meeting pair maximally and use \sect{quotients}
+with $u\le7$. Otherwise the triangles are disjoint. The floors for
+at most two, exactly three, and four to six triangles in \sect{ten}
+are $33\,084$, $34\,362$, $40\,379$, all above $32\,768$.
+At rank eleven extend any nonspanning dense set of rank at least
+three maximally. Use \sect{quotients} for $u\le7$. At $u=8$ the
+inside contributes at least $36$ by \eqref{evenplus} and the least
+outside floor in \sect{phases} is $2\,768$. Otherwise all triangles
+are disjoint. For at most one, exactly two, exactly three, and four
+to seven, the least floors in Sections~\ref{few} and~\ref{joint} are respectively
+$100\,564$, $131\,756$, $137\,095$ and $103\,660$.
+
+This proves \eqref{strictgoal}. Only smaller ranks were needed inside
+the cuts, and \eqref{evenplus} was used only through even nullity
+$n_q-3$. Proposition~\ref{equality} gives all four classifications
+in \Th{count}. In particular $M_7(5)=1\,536$ and $M_8(5)=4\,096$.
+
+\section{The two remaining cases in rank twelve over five}\label{twelvesec}
+\begin{mainthm}[Rank twelve over five]\label{twelve}
+Let $q=5$, $n=12$. A full pair of bases with a proper nonempty tight
+set has $N\ge T_{12}=262\,144$, with equality exactly for the plane
+decomposition of Proposition~\ref{equality}. For a strict pair let $d$
+be the minimum nonzero evaluation weight, $k$ the largest rank of a
+nonspanning dense set, $t$ the total number of triangles and $c$ the
+number of consistent ones. Then $N>262\,144$ except possibly when
+\begin{enumerate}
+\item $d=6$, $k=3$ and $c\le5$, or
+\item $d=6$, $k\le2$ and $t\le2$.
+\end{enumerate}
+In the first case each triangle component contains at most two triangles.
+\end{mainthm}
+
+Both exceptions remain open. The theorem gives a reduction of the
+minimum problem, without asserting that either class attains or falls
+below the target. For a proper tight split both factors are covered by
+\sect{strict}, and the equality proof in \sect{classification} applies.
+For a strict pair, three connected triangles would give a dense set of
+rank four, proving the component assertion when $k=3$.
+By \Th{triangleexcess} we may assume $c\le5$. The proofs for $d=3,4$ in
+\sect{strict} apply at even rank twelve, using the auxiliary bounds
+through rank eleven.
+
+\subsection{A five-cut with a tree of bad edges}
+Suppose $d=5$. The choice of cut in \sect{move} still works for $k\le4$.
+For $k\ge5$ fix a maximum nonspanning dense set $J$. By the seven-point
+obstruction $4\le u=12-k\le7$. If the quotient has distance at least
+six use the estimates below. Otherwise lift a minimum five-cut of the
+quotient. As in \sect{move} the strong trace rule holds, and without a
+bad spanning tree \eqref{strongcut} is strict.
+
+A bad spanning tree would have four distinct colours, all disjoint
+from $J$. Together with their dense sets it gives a dense set $T$ of
+rank $l=1+K$ and size $2l-1$, where $K$ is the sum of the colour ranks.
+We have $5\le l\le k$ by maximality and $l\le u+1$ by counting labels
+outside $J$. A subtree of colour rank sum $s$ uses $2s+1$ labels in
+rank at most $s+1$ modulo $J$. If $s+1<u$, distance forces
+$2s+1\le2u-4$.
+\begin{itemize}
+\item For $u=4$ all four colours are singletons. Two adjacent edges
+violate the inequality.
+\item For $u=5$ all colours are singletons with at most one exception
+of rank two. Take three connected edges if all are singletons, and the
+exception with a neighbour otherwise.
+\item For $u=6$ one has $l\le6$. At $l=5$ take the entire tree. At
+$l=6$ take three connected edges including the rank-two edge.
+\end{itemize}
+In every instance the chosen subtree violates the bound. Only
+$u=7,\ k=l=5$ remains.
+
+Now $J,T$ have nine labels each. Their spans are disjoint by strictness
+on the union, and the six remaining labels project to the six directions
+of a plane. Indeed a nonzero functional there can kill at most one of
+the six by distance five, excluding zeros and repetitions. For given
+assignments on $J,T$, translate the intersection of two forbidden lines
+to the origin. The residual count is the number of $x,y\ne0$ with
+$x+iy\ne b_i$ for $1\le i\le4$. Direct enumeration in \code{plane12}
+gives
+\begin{tabblock}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Survivors &0&4&6&7&8\\
+Level lists &1&24&320&160&120\\
+\bottomrule
+\end{tabular}
+\end{tabblock}
+Only concurrency gives zero.
+
+For fixed $J$ the concurrence test imposes at least two independent
+scalar conditions on $T$. Indeed $J$ together with the six labels has
+size fifteen and rank at least nine. Rank eight would be nonspanning
+dense, contradicting $k=5$. Modulo $J$ the six labels have rank at least
+four. Eliminating the two plane coordinates leaves rank at least two
+on $T$. The five outside vertices of the tree form a basis of $T$ since
+the four singletons are their edge differences up to scaling. At least
+$4\cdot3^4$ assignments survive there, by starting at one vertex and
+adding leaves. At most $4^3$ can give concurrency, by solving for two
+pivot variables and using the individual exclusions on the three free
+ones. The inside $J$ has at least $4\cdot9\cdot8=288$ survivors by
+\eqref{evenplus}. Consequently
+\[
+             N\ge288(4\cdot3^4-4^3)4=299\,520>262\,144.
+\]
+
+\subsection{Quotients of distance at least six}
+For $k\ge4$ take a maximum nonspanning dense set. If its quotient
+has distance at least six, $5\le u\le8$ by \sect{quotients}. For
+$u=5,6,7$ use the floors there multiplied by $4T_{11-u}$. At $u=8$
+the inside gives $4T_3=96$ and $96\cdot2\,768>262\,144$ by the
+rank-eight quotient calculation of \sect{phases}. This finishes
+$d=5$ and covers all $d\ge6$ when $k\ge4$.
+
+For $k=3$ and $d\ge7$ the quotient has rank nine, length nineteen and
+distance at least seven. The nonspanning nullity is at most four.
+Any five triangles span, and among any five there is at most one meeting
+pair. Two meetings lower the upper bound ten on their combined rank
+by at least two, even if they involve a common triangle. Thus if
+there are at least five triangles, there is at most one meeting pair
+in total. The count is at most six by length and three disjoint marks
+exist.
+
+With zero triangles take minimum relation weight at least six or mark
+a shortest circuit of length four or five. With one or two take one
+mark and cap two. At three or four take two disjoint marks or a meeting
+pair at cap four. At five or six take three marks at cap seven. Use the
+unphased transforms \eqref{profiles}. For a single circuit replace the
+three symbol occurrences by four or five and use minimum relation
+weight equal to its length. For a meeting pair use the five-coordinate
+representatives of \sect{phases}. The seven certificates from
+\code{marked} and \code{quotient\_nine} have least floor $8\,026$.
+The inside contributes at least $36$ by \eqref{evenplus}, proving
+strictness.
+
+\subsection{No nonspanning dense set above rank two}
+Suppose $k\le2$. Triangles are disjoint, so $t\le8$. Use the two-code
+construction of \sect{allratios} with evaluation distance bound
+$d_0=6$ or $7$, using $d_0$ in the transform zeros and the row
+restrictions, and $d_0-2$ in the common-incidence bound for $C$.
+In $C$ exclude union size three, impose \eqref{meetbound} with $f=0$
+and use $j-3$ in the containment bound for row weight $4\le j<12$.
+The same dense-set exclusions as in \sect{few} justify these changes.
+
+In each orientation of $C$ join weight-three rows when their union has
+size four. For $d_0=7$, six connected rows use at most eight columns.
+Project off nine output positions including those columns and discard
+the six rows that vanish. The remaining nine labels in rank three
+would have distance at least seven, impossible by the line cap two.
+For $d_0=6$, seven connected rows use at most nine columns, leaving
+eight labels in rank three with the same impossible cap. Thus the edge
+counts over both orientations are at most $2S^C_{13}$ for $d_0=7$
+and $5S^C_{13}/2$ for $d_0=6$.
+
+When marks are present impose \eqref{link} through weight $24$ and
+use only the marked costs. With no marks use the row bound alone.
+The table gives the number $I$ of inconsistent marks. A total cap also
+bounds the consistent count in the row system.
+\begin{tabblock}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+$d_0$ & case & marks & total cap & $I$\\
+\midrule
+7 & $t=0$ & 0 & 0 & 0\\
+7 & $t=1,2$ & $t$ & $t$ & $0,\ldots,t$\\
+7 & $3\le t\le8$ & 3 & 8 & $0,\ldots,3$\\
+6 & $t=3$ & 3 & 3 & $0,\ldots,3$\\
+6 & $4\le t\le8,\ c\le5$ & 4 & $\min(8,5+I)$ & $0,\ldots,4$\\
+\bottomrule
+\end{tabular}
+\end{tabblock}
+In the last row mark as many inconsistent triangles as possible.
+If $I<4$ every unmarked triangle is consistent, proving the stated cap.
+The $19$ systems of \code{joint\_twelve} have least floors $319\,518$
+for $d_0=7$ and $267\,637$ for $d_0=6$. Together with \Th{triangleexcess},
+this leaves precisely the two alternatives stated in \Th{twelve} as
+possible exceptions.
 
 \section{Signed deletion and the linear field bound}\label{linear}
 We return to two bases in arbitrary characteristic. Define
@@ -1584,12 +2344,403 @@ On the other hand \eqref{gapbound} gives
 $T_n/(q^np^{2n})\le1-1.49n/q^2$. Indeed $3k+\epsilon\ge1.5n-0.5$,
 the $u$ of \eqref{gapbound} is at most $2n$, $a\ge q/2$ and
 $8x^2+0.5<0.01n$. This proves the strict case. Splitting tight sets
-and using the extremal blocks finishes \Th{count}.
+and using the extremal blocks proves the sublinear bound.
 
 For $L=\log n>3$, $e^{L/3}/L$ increases to infinity. Since $e^7>50\cdot21$
 and $e^8>100\cdot24$, the two logarithmic cutoffs in \sect{intro} follow.
 For instance, at $L\ge44$ this also covers the sufficient condition
 $q\ge n/(L-3\log L-8)$, since its denominator is positive and less than $L$.
+
+\section{Projection for a dimension-free bound}\label{rooted}
+We now prove the $q\ge2800$ assertion of \Th{count} independently of
+the dimension-dependent bounds. The aim is to control the logarithm
+of the survival probability. We project by a small subspace chosen
+without reference to the levels. In the quotient we estimate the
+cost of each test by charging its longest dependent configurations to
+parallel labels and consistent triangles. In \sect{entropy} we average
+these costs over assignments on the subspace.
+
+\subsection{Choosing the subspace}\label{choice}
+Let $V$ be the $n$-dimensional space of forms, with equations
+$X(v_i)=b_i$ forbidden on $V^*$. For labels $S$ write $[S]$ for
+their span and $r(S)$ for its dimension. In the next two sections
+$\rho=(q-1)/q$ denotes the survival probability of a single test.
+We use fresh sampling parameters $x,p$ and a scalar $b$ unrelated
+to the prescribed levels $b_i$.
+
+We work with any two independent sides of total length $m\le 2n$. Fix
+\[
+ x=9/100,\quad p=x/(1+x),\quad L=1261/1000,\quad b=(L-1)/x=29/10.
+\]
+Sample labels independently with probability $p$, obtaining $R$. Put
+$P(W)=\Pr([R]\cap W=0)$ and choose $W$ minimizing $L^{\dim W}P(W)$. With
+$s=\dim W$,
+\begin{equation}\label{wchoice}
+ P(W')/P(W)\ge L^{-\dim(W'/W)}\quad(W'\supset W),\qquad s\le 13n/125.
+\end{equation}
+For the size estimate, on each side exclude at most $s$ positions to make the
+projected remainder independent. Require that none of the excluded positions
+be sampled. Given the first retained sample of size $j$, at most $j$ pivot
+positions of the second projected side need to be excluded for its sampled
+span to be disjoint from the first. Indeed intersect the first span with the
+second full span, then take pivot coordinates of that intersection in the
+second basis. The first retained side has length at most $n-s$. Consequently
+\[
+ 1\ge L^s P(W)\ge L^s (1-p)^{2s}(1-p^2)^{n-s}
+ =\left(\frac L{1+2x}\right)^s
+ \left(\frac{1+2x}{(1+x)^2}\right)^n .
+\]
+Since $(L/(1+2x))^{13}>((1+x)^2/(1+2x))^{125}$, this proves
+\eqref{wchoice}. The rational comparisons in this argument and the
+bounds below are checked by \code{endpoint}.
+
+\subsection{Rooted sets and the rank increment}\label{rootweight}
+Discard zero projections for now. In the quotient call $D$ \emph{rooted} at a
+subspace $U$ if
+\[
+ [J]\cap(U+[D\setminus J])\ne0\qquad(\varnothing\ne J\subseteq D).
+\]
+The empty set qualifies. Every set splits uniquely into a rooted part $D$ and
+a remainder $T$ with $[T]\cap(U+[D])=0$. To see this take a basis from the
+set. Join the coordinates in the support of each nonbasis element into one
+component. Mark components touched by the coordinate support of the
+intersection of the whole span with $U$. The marked components give $D$. A
+split into disjoint spans partitions the basis into bases of those spans, so
+it cannot cut a component. No part splitting off from the root can contain a
+marked component. In an independent set rootedness means every coordinate
+occurs in the intersection support.
+
+For $u=\dim U$, $d=|D|$, $r=r(D)$ and $\ell=\dim([D]\cap U)$ put
+$t=r-\ell$. This is the rank gained by adjoining $D$ to $U$. Define
+$w_U(D)=x^dL^{-d-t}$. On every sublist of the nonzero projections we have
+\begin{equation}\label{rootineq}
+ \sum_{D\text{ independent rooted}} x^d L^{-d+\ell}\le L^u,
+ \qquad
+ \sum_{D\text{ rooted}} w_U(D)\le L^u .
+\end{equation}
+For the first bound require $D$ in the original sample and require the
+span of the remaining sample to meet the preimage of $U+[D]$ trivially. The probability of this event is
+$x^d P(\operatorname{preimage}(U+[D]))$. Indeed the preimage already contains
+the labels in $D$, so the factor $x^d$ changes their required absence to
+presence. The whole sampled span misses $W$ by independence of $D$ after
+projection and disjointness of the remaining span from the preimage. These
+events are disjoint by the rooted decomposition of the projected sample.
+Divide by $P(W)$ and apply \eqref{wchoice}. For a sublist one may just omit
+terms.
+
+For the second bound, choose deterministically an ordered basis of a nonempty
+rooted $D$ from its labels. Let $F$ consist of the basis coordinates in the
+support of $[D]\cap U$. This is a nonempty independent rooted set and $[F]\cap
+U=[D]\cap U$. Then $D'=D\setminus F$ is rooted at $[F]$. A part splitting off
+from $[F]$ and the rest would also split off from $U$ and the rest, since any
+$U$-vector used in a dependence lies in $[D]\cap U\subseteq[F]$. By the rank
+formula for a sum,
+\[
+ w_U(D)=x^{|F|}L^{-2|F|+\ell}\,w_{[F]}(D').
+\]
+For fixed $F$ the remaining weights sum to at most $L^{|F|}$ by induction on
+list length. Summing the first bound in \eqref{rootineq}, including the empty
+choice, proves the second. Only the independent set $F$ needs to be forced in
+the sampling argument. The factor $L^{-t}$ in the weight accounts for the
+exact rank increment of the rest.
+
+Every subspace of rank $r$ in the quotient contains at most $br$ labels.
+Indeed take a nonempty sublist of maximum density $c$ (length divided by
+rank), of rank $r_0$. An independent $j$-tuple in it has at least $c(r_0-j)$
+extensions. For its entire span as root, the first sum of \eqref{rootineq} is
+at least $(1+cx)^{r_0}$ by counting ordered tuples and dividing by factorials.
+Hence $c\le b$. In particular multiplicities are at most two. At a line root
+the number of independent pairs needing both members to span the line is at
+most
+\begin{equation}\label{linepairs}
+ (L-1)L/x^2<41 .
+\end{equation}
+
+\subsection{Two signed expansions}\label{expansions}
+
+For a sublist $E$ of nonzero projections, with arbitrary levels, let $Z(E)$ be
+uniform success probability, $Z(E\mid U,h)$ the same probability conditional
+on the assignment $h\in U^*$, and put
+\[
+ B(Y)=(-1)^{|Y|}q^{-r(Y)}\ind_{Y\text{ consistent}},\qquad
+ A(E,U)=\sum_{Y\subseteq E:\,[Y]\cap U=0}B(Y).
+\]
+Here $B$ without an argument remains the plane target. For consistent $D$ write $H=[D]$ and $h_D$ for its forced assignment
+there. A rooted set is \emph{short} if $d\le r+t$.
+
+\head{Compression}
+Any basis of a rooted set can be enlarged within that set to a short rooted
+spanning set. In basis coordinates first merge into one component the $k$
+coordinates in the support of the intersection with $U$. Scan nonbasis labels
+in order, retaining one only if it joins different current components, then
+merge its support. At the end every component is joined to the marked
+coordinates. At most $r-k$ additions were needed. Thus $d\le2r-k\le r+t$ for
+the resulting set.
+
+\head{An inversion formula}
+For $f(Y)=\ind_{[Y]\cap U=0}$ let $c_D=\sum_{J\subseteq D}(-1)^{d-|J|}f(J)$.
+Binomial inversion in the inclusion--exclusion sum yields
+\begin{equation}\label{inversion}
+ A(E,U)=Z(E)+\sum_{D\ne\varnothing\text{ rooted, consistent}}
+ c_D(-1)^d q^{-r} Z(E\setminus D\mid H,h_D).
+\end{equation}
+Indeed a part splitting off makes $f$ on subsets independent of the labels in
+that part, so $c_D=0$ there. Also $|c_D|$ is bounded by the number of
+independent subsets of $D$ with span disjoint from $U$. In the defining sum
+toggle the first label that belongs to the span of earlier \emph{present}
+labels. Its presence leaves the span unchanged and the same toggle applies in
+reverse. Survivors are independent.
+
+To bound \eqref{inversion}, group the terms by their compressed sets. For
+every nonzero summand, $D$ is the entire set of labels in $H$ matching $h_D$,
+since a remaining matching test gives conditional probability zero. For every
+independent subset charged to $D$, extend it to a basis and compress as above
+to $S$. Given $S$, the span and levels recover $D$ uniquely. The charged
+subset is in $S$. Thus the total multiplicity charged to $S$ is at most
+$2^{|S|}$, regardless of the number of other labels in its span.
+
+\head{A common expansion for the two probabilities}
+There is also a common family $\mathcal D$ of distinct nonempty short
+consistent rooted sets with
+\begin{equation}\label{signedboth}
+\begin{aligned}
+ Z(E)&=A(E,U)+\sum_{D\in\mathcal D}(-1)^d q^{-r} A(E\setminus D,U+H),\\
+ Z(E\mid U,h)&=A(E,U)+\sum_{D\in\mathcal D}(-1)^d q^{-t}
+ \ind_{h=h_D\text{ on }U\cap H} A(E\setminus D,U+H).
+\end{aligned}
+\end{equation}
+First split each inclusion--exclusion set into its rooted part and disjoint
+rest. Prescribing $h_D$ costs $q^{-r}$ without a pin. Given $h$ it costs
+$q^{-t}$ if the assignments agree on the intersection, and otherwise is
+impossible. The rest sums to the indicated $A$ since its span misses the enlarged
+root. For the consistent rooted part take its greedy basis in a fixed order
+and perform the compression scan above. For a fixed resulting $D$ its greedy
+basis is recoverable. Other possible labels must be spanned by earlier basis
+members and must agree with the actual assignment there. Any such label
+outside $D$ which would have joined components at its scan position must be
+absent. All others in this pool are freely optional. Inserting them leaves the
+basis, scan and rootedness unchanged, and the rest factor already excludes all
+labels in $H$. Summing signs cancels every class with a free choice. Otherwise
+the only representative is $D$. This proves \eqref{signedboth} with the extra
+bound $d\le2r-k$ where $k$ is the size of the intersection support in its greedy basis.
+
+\subsection{Uniform bounds in the quotient}\label{pins}
+
+Assume $q\ge Q=2800$. Fix
+\[
+ \begin{gathered} g=Q/(Q-2),\quad D_0=gL/x,\quad R_0=D_0^2 L^2/Q,\quad K=27/10,\\
+ H_i=1+L^i(L^i-1)D_0/Q .\end{gathered}
+\]
+We refer to conditioning on $X|_U=h$ as fixing a pin. For all sublists
+and pins we claim
+\begin{equation}\label{pinbounds}
+ \begin{gathered} Z(E)>0,\qquad |A(E,U)|\le L^u Z(E),\\
+ Z(E\mid U,h)\le K^u Z(E),\qquad Z(E\mid U,h)\le2Z(E)\quad(u=1). \end{gathered}
+\end{equation}
+Induct on list length. The empty list is immediate. The line estimate on
+shorter lists bounds the relative loss of appending a test by $2/q$, proving
+positivity and $Z(E\setminus D)/Z(E)\le g^d$ by successive deletion.
+
+For \eqref{inversion} apply the induction hypothesis on $H$. Since the
+uncompressed set has at most $br$ labels, a short $S$ of size $j$ and the same
+span costs, after normalisation by $Z(E)$, at most
+\[
+ 2^j g^{br}(K/q)^r\le w_U(S).
+\]
+Indeed $j\le2r$, $t\le r$, and $4(L/x)^2 L g^3 K/Q<1$. Including the empty
+term and summing \eqref{rootineq} proves the bound for $A$.
+
+The first line of \eqref{signedboth} also gives
+\begin{equation}\label{pinerror}
+ |A(E,U)/Z(E)-1|\le H_u-1.
+\end{equation}
+After dividing a nonempty term by $Z(E) w_U(D)$ the bound is
+$L^u D_0^d L^{2t}q^{-r}\le L^u(D_0/q)^\ell R_0^t$ since $d\le \ell+2t$. Use
+$\ell\ge1$, $R_0<1$ and \eqref{rootineq}. Since $H_6<2$, $A$ is positive
+through root dimension six. Bound its absolute ratio by $J_i=H_i$ for $i\le6$
+and $J_i=L^i$ thereafter. The sequence $R_0^i J_i$ decreases, including across
+the change at seven. Indeed $R_0J_{i+1}<J_i$ for $1\le i\le7$, and $R_0L<1$
+thereafter.
+
+\head{General pins}
+While a subset of the remaining labels has size greater than three times its
+rank modulo $U$, remove that subset. If a total of $v>0$ labels were removed,
+their rank before reducing modulo $U$ is at most $u+v/3$ and $v\le b(u+v/3)$,
+so $v\le87u$. Removing tests can only increase pinned probability, and the
+unpinned ratio costs at most $g^{87u}$. On the remaining list every term in
+the second line of \eqref{signedboth} has $d\le3t$ as well as $d\le \ell+2t$.
+Its bound after dividing by the remaining $Z$ and $w_U(D)$ is
+\[
+ L^u D_0^d (L^2/q)^t
+ \le L^u\max(1,D_0 R_0)^\ell .
+\]
+For $t\le \ell$ use $d\le3t$, otherwise use $d\le \ell+2t$. Including the
+empty term and using \eqref{rootineq} proves the $K$ bound because
+$g^{87}L^2\max(1,D_0R_0)<K$.
+
+\head{Line pins}
+For a line use \eqref{signedboth} directly. The rank-one terms have $d=1$ and
+nonpositive sign by \eqref{pinerror}. At rank $r\ge2$ divide by $Z(E)w_U(D)$
+and use $d\le2r-1$. The bound is $D_0^{2r-1}L^{r-1}J_r Q^{1-r}$, maximized at
+two. Thus the ratio is at most $H_1+(L-1)D_0^3 L H_2/Q<2$. This completes the
+induction.
+
+\section{The cost of one test and the entropy bound}\label{entropy}
+\subsection{Charging parallel labels and consistent triangles}
+
+Append a projected test $j$ after $E$, writing $E+j$ for the resulting list.
+Let $P_j$ count preceding parallel labels and $C_j$ count consistent triangles
+of three distinct directions completed by $j$. We prove
+\begin{equation}\label{testprice}
+ \log\frac{Z(E+j)}{\rho Z(E)}
+ \ge -\frac{1.061(P_j+C_j)+0.0061}{q^2}.
+\end{equation}
+If an earlier parallel equation coincides with the new one, the claim is
+immediate. Otherwise set $U=\langle v_j\rangle$. Since
+$Z(E+j)=Z(E)-q^{-1}Z(E\mid U,b_j)$, subtract $q^{-1}$ times the second line of
+\eqref{signedboth} from the first, identifying a line assignment with its
+value on $v_j$. The correction beyond $\rho Z(E)$ is a sum of
+\[
+ (-1)^d q^{-r}(q^{-1}- \ind_{h_D(v_j)=b_j})A(E\setminus D,H).
+\]
+All costs below are in units $Z(E)/q^2$. At rank one the cost is bounded by
+$P_j gH_1$. At rank two with $d=2$ both labels are needed to span $U$ and only
+agreement can cost, at most $C_j g^2 H_2$ in total.
+
+If $d=2r-1$, $r\ge2$, the support in the greedy basis has size one. The
+corresponding parallel label cannot agree. Fix this singleton and use
+\eqref{rootineq} on the remainder rooted at it as in \sect{rootweight}. The
+remainder has size $2r-2$ and rank increment $r-1$. Its total price per
+singleton is at most
+\[
+ g(L-1) D_0^2 L H_2/Q .
+\]
+Indeed before summing its weight the bound is $g D_0^{2r-2}L^{r-1}J_r
+Q^{1-r}$, largest at two.
+
+For agreement with $d=2r-2$, $r\ge3$, the support must have size two, since a parallel label cannot agree. Those
+labels form a counted consistent triangle with $j$. Fix that pair. The
+remainder is rooted at their span, with size $2r-4$ and rank increment $r-2$.
+Its price per pair is at most
+\[
+ g^2(L^2-1)D_0^2 L H_3/Q ,
+\]
+since before summing the weight the bound is $g^2D_0^{2r-4}L^{r-2}J_rQ^{2-r}$,
+largest at three. This step keeps the actual levels of both labels.
+
+For the remaining terms with $r\ge3$ apply \eqref{rootineq} at the original line.
+After removing $w_U(D)$ the absolute cost in the chosen units is
+bounded by $D_0^dL^{r-1}J_r$ times $Q^{1-r}$ on disagreement or
+$Q^{2-r}$ on agreement. The following bounds include the sum of the
+nonempty weights, at most $L-1$.
+\begin{itemize}
+\item On disagreement $d\le2r-2$. The maximum at rank three gives
+$(L-1)D_0^4 L^2 H_3/Q^2$.
+\item On agreement with $d\le2r-3$ the odd sizes cannot cost through
+rank six, by \eqref{pinerror}. Thus through six we need $r\ge4$ and $d\le2r-4$,
+giving $(L-1)D_0^4 L^3 H_4/Q^2$.
+\item From seven onwards use $J_r=L^r$. Even the bound starting at
+$r=6$ gives $(L-1)D_0^9 L^{11}/Q^4$.
+\end{itemize}
+Each successive ratio is at most $R_0J_{r+1}/J_r$ with the
+corresponding choice of $J$. The three errors sum to less than $0.0059$.
+The coefficients per parallel label and per consistent triangle are
+\[
+ g\bigl(H_1+(L-1)D_0^2 L H_2/Q\bigr),\qquad
+ g^2\bigl(H_2+(L^2-1)D_0^2 L H_3/Q\bigr),
+\]
+both below $1.059$. By multiplicity and \eqref{linepairs}, $P_j\le1$ and $C_j<41$.
+Divide by $\rho$ and use $-\log(1-z)\le z/(1-z)$ for the relative
+decrement. The resulting denominator is at least
+$1-1/Q-(42\cdot1.059+0.0059)/Q^2$, giving \eqref{testprice}.
+
+\subsection{Entropy of a distribution on survivors}
+
+For any two independent sides we construct a random survivor $X$ with
+\begin{equation}\label{entropybound}
+ \mathcal H\ge n\log q+m\log\rho-1.51n/q^2,
+ \qquad \Pr(X(v)=c)\le 2/q\quad(v\ne0).
+\end{equation}
+Here $\mathcal H=-\sum_x\Pr(X=x)\log\Pr(X=x)$ uses natural logarithms and
+omits zero summands. It is bounded above by the logarithm of the support size
+by concavity of the logarithm. Choose unused coordinates uniformly and
+independently. Thus it is enough to work in the span of the labels. Induct in
+dimension, starting with the empty list in dimension zero. Split a proper tight set first, using the two inductive laws in
+order with actual induced levels. By factoring joint probabilities, entropies
+add in conditional expectation, and any test is either on the prefix or has
+nonzero projection. For full strict ranks one through three use the uniform
+law and \sect{classification}. Its pointwise hyperplane bound follows from the
+union bound on at most six tests, since $1/(q-6)\le2/q$. The entropy bound
+follows from
+\begin{equation}\label{exactgap}
+ T_n/(q^n\rho^{2n})=(1-3/a^2-2/a^3)^{\lfloor n/2\rfloor}
+                         (1-1/a^2)^{n\bmod2},
+\end{equation}
+using $-\log(1-z)\le z/(1-z)$ on each factor. After multiplication by $q^2$,
+the losses are at most $2\cdot1.51$ per pair and $1.51$ per singleton, as
+checked at $Q$ since the resulting bounds decrease with $q$.
+
+The remaining lists are sparse in any rank or full strict of rank at least four.
+Choose $W$ by \eqref{wchoice}, with $z$ labels in it. Use induction on the
+span of those labels, of dimension at most $z$, then a uniform unused
+complement in $W$. The prefix entropy loss in units $q^{-2}$ is at most
+$1.51z$. On each successful prefix take a uniform survivor in the quotient
+with the induced levels. It exists by \eqref{pinbounds}, which also gives the
+required hyperplane probability outside $W$ by dividing the line estimate by
+$q$.
+
+\head{A joint count in the projection}
+Write $P=\sum P_j$, and $C_0$ for the number of original triangles retaining
+three distinct nonzero projected directions. The joint estimate needed here is
+\begin{equation}\label{jointpairs}
+ P+C_0\le (m-z)/2+1.5(2s-z).
+\end{equation}
+Join the projected triples counted in $C_0$ by shared directions. Include
+every copy of each direction in its component and the unused directions as
+separate components. With $c$ directions and $v$ extra copies a component has
+$v$ parallel pairs, by multiplicity at most two. Its projected rank $r'$ is at
+most $\lfloor(c+1)/2\rfloor$ by growing intersecting triples. Put
+$h=c+v-2r'\ge v-1+\ind_{c\text{ even}}$. On the union of components with
+$h>0$, together with the $z$ discarded labels, the original deficiency is
+nonnegative and the rank is at most $s+\sum r'$. Hence $\sum h_+\le2s-z$.
+
+When the original labels of a component form a sparse list the excess of pairs
+plus original triples over $(c+v)/2$ is at most $v-1/2$, with an extra half
+saved when $c+v$ is even, by the bound $\lfloor(c+v-1)/2\rfloor$ on the number
+of original triangles from \sect{triangles}. This is at most $1.5h_+$ by
+checking $v=0,1$ and $v\ge2$. If a component is the entire full strict list,
+the excess is at most $v$. Here $h$ is even. For $v\ge2$, $h\ge v-1$ and
+evenness give $v\le1.5h$ (including $v=2$). For $v=1$ the projection has lost
+rank, so $h\ge2$. This proves \eqref{jointpairs}.
+
+\head{Triangles created by projection}
+Remove at most $2s$ labels temporarily to make the projected sides
+independent. Among those retained, there are at most $2n$ dependent triples
+in distinct directions, since the lone label on one side fixes its unique expression on
+the other. Each removed label is in at most 41 candidates by
+\eqref{linepairs}. If a candidate was originally independent, the lifted
+relation prescribes a value of a nonzero element of $W$ for consistency. The
+actual prefix law in \eqref{entropybound} gives
+\[
+ \E \sum C_j\le C_0+(2n+82s)2/q .
+\]
+The conditional entropy of a uniform fibre law is its log count.
+Sum \eqref{testprice} over the $m-z$ tests and use \eqref{jointpairs}.
+Since $m\le2n$, the total entropy loss relative to
+$n\log q+m\log\rho$, in units $q^{-2}$, is at most
+\[
+ 1.51z+1.061\{n+3s-2z+(2n+82s)2/q\}+0.0122n .
+\]
+The coefficient of $z$ is negative. With $s=0$ the loss is less than
+$1.08n$. With $s>0$ even adding $s/2$ gives less than $1.5n$ by \eqref{wchoice}.
+This closes \eqref{entropybound}. For a full strict list of rank $n\ge4$, the target
+loss in these units is at least
+$3\lfloor n/2\rfloor+(n\bmod2)$ by \eqref{exactgap} and $-\log(1-z)\ge z$.
+If $s>0$ the integer $s$ is at least one, absorbing the possible
+half-unit deficit in odd rank. If $s=0$ then $1.08n$ is already
+strictly smaller than the target loss. Hence $\log N\ge\mathcal H>
+\log T_n$. Proposition~\ref{equality} proves the dimension-free count
+and classification, completing \Th{count}.
 
 \section{Sections of a perturbation over five}\label{sections}
 We now work over $\F_5$. Normalize a closest monomial matrix to $I$ by
@@ -2019,14 +3170,17 @@ $F_{4-e}(n-5e)\ge(8/9)^{4-e}3^{n-5e}$ from \eqref{exactrank}.
 The factors $5^e$ cancel, giving \eqref{columns} and completing
 \Th{rank}.
 
+\Needspace{11\baselineskip}
 \section{Verification and scope}\label{verification}
 The companion file \code{verify.py} contains all certificate data.
-Run \code{python3 -I -B verify.py} with Python 3.9 or later and assertions
-enabled. A single-process run is available with \code{--serial}.
-The program requires only the standard library. It uses exact integers
-and rational numbers for every decision. We describe the coverage so
-that the finite parts can be checked independently of the searches
-that found the multipliers.
+With Python 3.9 or later and assertions enabled, run
+\begin{center}
+\code{OMP\_NUM\_THREADS=1 python3 -I -B verify.py}
+\end{center}
+Append \code{-{}-serial} to run in one process. The program requires
+only the standard library. It uses integers and rationals for every
+decision. The checks are independent of the searches that found the
+multipliers.
 
 \subsection{Character certificates}
 The first family enumerates the goals in \sects{characters}{phases}.
@@ -2072,7 +3226,30 @@ supports the two connected three-triangle shapes are
 \]
 They follow by normalizing at the shared positions in tree order.
 Cosets are enumerated by setting one private pivot per generator to zero.
-The complete run checks $504$ systems and $33\,916$ columns.
+These two families account for $504$ systems and $33\,916$ columns.
+
+\subsection{Strict inequalities and the dimension-free bound}
+The routine \code{strict\_certificates} constructs a further list of
+$135$ systems with $123\,191$ columns for \sects{strict}{twelvesec}.
+This includes seven quotient systems and nineteen joint or row systems
+for rank twelve. Together the three families give $639$ system checks
+and $157\,107$ columns. Some systems have the same constraints and
+some use the same multipliers for different comparisons. The $25$ certificates
+for \eqref{moments} and the four direct comparisons at kernel dimension
+three are counted separately.
+
+The routine \code{endpoint} checks the rational inequalities from
+\eqref{wchoice} to \eqref{entropybound} at $Q=2800$, after the analytic
+reductions in \sects{rooted}{entropy}. The routine
+\code{geometry\_controls} also compares \eqref{inversion} and
+\eqref{signedboth} with point counts over five on
+\[
+             e,\ f,\ g,\ e,\ e+f,\ f+g,\ e+f+g
+\]
+for a basis $e,f,g$. It tests all $15$ roots spanned by sublists, $993$
+conditional counts and $457$ cancelled classes across three choices of
+levels. These examples test the identities independently of the field
+bound.
 
 \subsection{Independent enumerations and control examples}
 For orders $4,8,16$ the routine \code{grid} uses polynomial bases modulo
@@ -2122,12 +3299,14 @@ The proved estimate is $13\,920$ against the required $13\,824$.
 
 The certificates verify finite inequalities and enumerations. The
 induction, the geometric hypotheses of each system and the estimates
-uniform in $n,q$ are proved in the text. The unrestricted minima in
-dimension twelve over five and eight, the best field threshold and the
-classification of extremizers remain open here.
+uniform in $n,q$ are proved in the text. The unrestricted count in rank
+twelve over five remains open in the two cases of \Th{twelve}.
+The optimal uniform field threshold, the classification over four
+and the general rank-four restricted minimum over five also remain open
+here.
 
 \section*{Data availability}
-The manuscript and verification data are packaged together in version 1.0.0.
+The manuscript, source and Python verifier with all certificates are available at
 \par\nobreak\smallskip
 {\centering\small\url{https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields}\par}
 

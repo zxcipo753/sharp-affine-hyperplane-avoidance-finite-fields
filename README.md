@@ -1,77 +1,98 @@
 # Sharp affine hyperplane avoidance over finite fields
 
-**Version 1.0.0 · December 28, 2026**
+**v1.1.0 · December 28, 2026**
 
 Peiwei Wu ([ORCID](https://orcid.org/0009-0008-3096-1669)) and Qian Peng ([ORCID](https://orcid.org/0009-0009-2486-2485))  
 Sole corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact verifier](verify.py) · [Repository](https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Exact verifier](verify.py) · [Repository](https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields)
 
-## Results
+## Sharp counts and equality cases
 
-For an invertible matrix $A$ over $\mathbb F_q$ and a shift $b$, count the vectors $x$ for which every coordinate of both $x$ and $Ax-b$ is nonzero. Minimize over $A,b$ to obtain $M_n(q)$. Independent pairs and a possible shifted singleton give the target
+For an invertible matrix $A$ over $\mathbb F_q$ and a shift $b$, count the vectors $x$ for which every coordinate of both $x$ and $Ax-b$ is nonzero. Let $M_n(q)$ be the minimum over $A,b$. Independent planes and a possible singleton give the target
 
 $$
 T_n(q)=((q-1)(q-3))^{\lfloor n/2\rfloor}(q-2)^{n\bmod 2}.
 $$
 
-**Theorem A** proves equality with this target for prime powers $q\ge4$ in each of the following ranges.
+**Theorem A** proves $M_n(q)=T_n(q)$ for every $n\ge1$ when $q=4$ or $q\ge2800$, and through dimension eleven for every prime power $q\ge4$. Combining the dimension-free bound with the earlier estimates gives the sufficient condition
 
-| Range | Conclusion | Paper |
-| --- | --- | --- |
-| $q=4$, every $n\ge1$ | $M_n(4)=3^{\lfloor n/2\rfloor}2^{n\bmod2}$ | §2 |
-| $1\le n\le11$, every $q\ge4$ | In dimension eleven over five the minimum is 98,304 | §§2–8 |
-| $q\ge\min\{\lfloor3n/2\rfloor,n+10,\max(n,89),50n^{2/3}\}$ | $M_n(q)=T_n(q)$ | §§8–9 |
+$$
+q\ge\min\{n+10,\ 50n^{2/3},\ 2800\}.
+$$
 
-**Theorem B** treats every length over five. If the rank distance to an invertible monomial matrix is at most $d\le3$, the exact restricted minimum is $8^s3^{n-2s}$ with $s=\min(d,\lfloor n/2\rfloor)$. At distance at most four the lower bound is $T_n(5)$ through length twelve and $262144\cdot3^{n-12}$ thereafter. The latter still implies $T_n(5)$. Section 13 gives a stronger bound when the normalized rank-four perturbation has at least twenty nonzero columns.
+The additional ranges $q\ge\lfloor3n/2\rfloor$ and $q\ge\max(n,89)$ still hold. Sections 11–12 give the dimension-dependent estimates. Sections 13–14 prove the uniform bound by projection and entropy.
 
-The paper leaves open the general rank-four restricted minimum and the unrestricted minima in dimension twelve over five and eight.
+For $q\ge2800$ in every dimension and throughout the four ranges below, Proposition 3.4 classifies **all minimizers**. Even dimensions split into planes with four concurrent forbidden lines. In odd dimensions the extra block can be a shifted singleton, a singleton attached to one plane, or a centred three-variable arrangement. The equality classification excludes order four.
 
-## Reproduce the finite checks
+| Field order | Classified dimensions | Minimum at the endpoint |
+| ---: | :--- | ---: |
+| 5 | 1–11 | 98,304 |
+| 7 | 1–13 | 955,514,880 |
+| 8 | 1–14 | 64,339,296,875 |
+| 9 | 1–16 | 28,179,280,429,056 |
 
-Run from the release directory with Python 3.9 or later. Only the standard library is used. The verifier includes all witnesses and needs no solver, network access or input files.
+## Strict excess and rank twelve
+
+A pair of bases is strict if every proper nonempty sublist has size less than twice its rank. A consistent triangle is a minimally dependent triple whose forbidden equations have a common solution. For a strict pair with $c$ consistent triangles, **Theorem C** proves $N>T_n(q)$ whenever $c\ge n-D$ and $n\ge n_0$ for any listed pair $(D,n_0)$. There is no upper cutoff in dimension.
+
+| $q$ | $(D,n_0)$ |
+| ---: | --- |
+| 5 | (4,4), (5,5), (6,12) |
+| 7 | (4,4), (5,5), (6,6), (7,8), (8,18), (9,34), (10,74) |
+| 8 | (4,4), (5,5), (6,6), (7,7), (8,10), (9,22), (10,36), (11,64) |
+| 9 | (4,4), (5,5), (6,6), (7,7), (8,8), (9,14), (10,26) |
+
+**Theorem D** leaves $M_{12}(5)$ open. Every nonstrict pair has at least $T_{12}(5)=262144$ survivors. A strict pair has more unless its minimum nonzero evaluation weight is exactly six and one of the following holds. Here $k$ is the largest rank of a nonspanning set of $2k-1$ labels of rank $k$, and $t$ counts all triangles.
+
+- $k=3$ and $c\le5$. Each triangle component has at most two triangles.
+- $k\le2$ and $t\le2$.
+
+**Theorem B** concerns a different distance, the minimum rank of $A-P$ over invertible monomial matrices $P$. Over five, at distance at most $d\le3$ the exact restricted minimum is $8^s3^{n-2s}$ with $s=\min(d,\lfloor n/2\rfloor)$. At distance at most four the lower bound is $T_n(5)$ through length twelve and $262144\cdot3^{n-12}$ thereafter. The latter also implies $T_n(5)$. Sections 15–18 give the proof and a stronger bound with at least twenty nonzero perturbation columns. The general rank-four restricted minimum remains open.
+
+## Reproduce the checks
+
+Use Python 3.9 or later with assertions enabled. The verifier contains its integer witnesses and uses only the standard library. It needs no solver, network access or input files.
 
 ~~~sh
-python3 -I -B verify.py
+OMP_NUM_THREADS=1 python3 -I -B verify.py
 ~~~
 
-A complete run exits with status 0 and ends with `PASS | 504 systems, 33916 columns` followed by elapsed time. Keep assertions enabled. Use the following command for the same checks in a single process.
+A successful run exits with status 0 and ends with `PASS | 639 systems, 157107 columns | 25 triangle bounds` followed by elapsed time. Append `--serial` to run the same checks in a single process.
 
-~~~sh
-python3 -I -B verify.py --serial
-~~~
-
-| Calculation | Coverage |
+| Calculation | Checks |
 | --- | --- |
-| Projective weight and phase certificates | 283 systems, 25,650 columns. Includes the joint split and coset equations in §7.3. |
-| Additional checks from row and column supports | 221 systems, 8,266 columns. The verifier reconstructs 212 bounds and checks nine contradictions. Some hypotheses overlap the first family. |
-| Field arithmetic and grids | Every shift on representatives over four through dimension four, and over eight and sixteen in dimension two. Checks of order-nine arithmetic and the pair construction. |
-| Cuts and contraction | 52 partitions, 291 forests, both trace rules and 11,687 nonempty nonspanning subsets in the rank-seven quotient regression. |
-| Field size | Integer forward differences, exact endpoint comparisons, rational enclosures for exponential terms and logarithmic cutoffs. |
-| Restricted rank | Scalar and projective sum counts, 4,664 nine-set representatives, 196 low minima, 43 final extensions and a direct count on all $4^9$ inputs of a rank-three example. |
+| Projective weights and phases | 283 systems and 25,650 columns, including the joint weight equations in §7.3 |
+| Additional support certificates | 221 systems and 8,266 columns, including 212 reconstructed bounds and nine contradictions |
+| Strict counts and rank twelve | 135 systems and 123,191 columns, including seven quotient and nineteen joint or row systems for rank twelve |
+| Consistent triangles | 25 exact moment bounds and four direct comparisons in kernel dimension three |
+| Projection and entropy | Rational endpoint estimates at 2800, both signed expansions on 15 roots, 993 conditional comparisons and 457 cancelled classes |
+| Cuts, fields and perturbations | 291 forests, both trace rules, all 625 plane level lists in §10.1, finite-field grid counts and the restricted-rank enumerations |
 
-Section 14 describes what is certified. The geometric reductions, induction and bounds uniform in the parameters are given in the paper. The script also tests explicit feasible points for weaker inequalities and examples that distinguish spanning deletions from nonspanning dense sets.
+The totals count checks, including overlapping systems used for different comparisons. Section 19 describes the verification. The induction, geometric reductions and estimates uniform in the parameters are proved in the paper.
 
-## Build and check the release
+## Integrity and build
 
-The bibliography is embedded in the LaTeX source. A current TeX Live installation with pdfLaTeX, Latin Modern, the AMS packages, mathtools, geometry, booktabs, enumitem, needspace, microtype, fancyhdr, titlesec, hyperref and xurl suffices. Build in a separate directory to keep the release intact.
-
-~~~sh
-mkdir -p build
-for pass in 1 2 3
-do
-  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=build main.tex || exit 1
-done
-~~~
-
-Check the distributed files before rebuilding. The manifest covers the paper, source, verifier, README and citation file. It excludes itself and the Zenodo metadata. PDF timestamps, font subsets and compression can change a rebuilt file's digest.
+Check the distributed files before rebuilding. The manifest covers the six other files, including the archive metadata.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
+The source includes the bibliography. Use a current TeX Live installation with pdfLaTeX, Latin Modern, the AMS packages, mathtools, geometry, booktabs, enumitem, needspace, microtype, fancyhdr, titlesec, hyperref and xurl. Build outside the release directory to keep its contents unchanged.
+
+~~~sh
+mkdir -p ../build
+for pass in 1 2
+do
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory=../build main.tex || exit 1
+done
+~~~
+
+PDF timestamps, engine versions and font subsets can change the digest of a local build.
+
 ## Citation
 
-Peiwei Wu and Qian Peng (2026). *Sharp affine hyperplane avoidance over finite fields*. Version 1.0.0. [Manuscript and verification data](https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields).
+Peiwei Wu and Qian Peng (2026). *Sharp affine hyperplane avoidance over finite fields*. v1.1.0. [Repository](https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields).
 
-[CITATION.cff](CITATION.cff) provides the dataset citation. [.zenodo.json](.zenodo.json) contains the archive metadata.
+[CITATION.cff](CITATION.cff) provides the software citation. [.zenodo.json](.zenodo.json) contains the archive metadata. The [original paper and verification data](https://zenodo.org/records/25710904) correspond to v1.0.0.
