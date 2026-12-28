@@ -1,0 +1,32 @@
+{
+  "title": "Sharp affine hyperplane avoidance over finite fields",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>This release includes a manuscript, exact integer certificates and a standalone Python verifier for sharp affine hyperplane avoidance over finite fields. It gives the minimum over the field of order four in every dimension, over every field of order at least four through dimension eleven and under a sublinear field-size bound. Over five it determines the restricted minima through perturbation rank three and proves the product lower bound through rank four at every length.</p><p>Corresponding author Qian Peng, qianpeng@student.unimelb.edu.au.</p>",
+  "keywords": [
+    "affine hyperplanes",
+    "finite fields",
+    "nowhere-zero vectors",
+    "linear codes",
+    "extremal combinatorics"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/sharp-affine-hyperplane-avoidance-finite-fields",
+      "relation": "isVersionOf",
+      "scheme": "url"
+    }
+  ]
+}
